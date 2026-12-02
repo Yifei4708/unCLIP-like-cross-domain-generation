@@ -1,0 +1,32 @@
+[
+  {
+    "metric": "z_digit_accuracy",
+    "value": 0.2505762138905962,
+    "selected_regularization": 10.0
+  },
+  {
+    "metric": "z_style_brightness_R2",
+    "value": 0.9894943038408823,
+    "selected_regularization": 0.001
+  },
+  {
+    "metric": "z_style_contrast_R2",
+    "value": 0.19764490936564638,
+    "selected_regularization": 0.001
+  },
+  {
+    "metric": "z_style_red_R2",
+    "value": 0.9848869775359058,
+    "selected_regularization": 10.0
+  },
+  {
+    "metric": "z_style_green_R2",
+    "value": 0.9777009339317008,
+    "selected_regularization": 0.001
+  },
+  {
+    "metric": "z_style_blue_R2",
+    "value": 0.9884405281765858,
+    "selected_regularization": 0.001
+  }
+]

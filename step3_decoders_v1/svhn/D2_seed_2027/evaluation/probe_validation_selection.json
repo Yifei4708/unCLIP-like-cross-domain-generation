@@ -1,0 +1,178 @@
+{
+  "digit": [
+    {
+      "C": 0.001,
+      "validation_accuracy": 0.23655473655473655
+    },
+    {
+      "C": 0.01,
+      "validation_accuracy": 0.26126126126126126
+    },
+    {
+      "C": 0.1,
+      "validation_accuracy": 0.26562926562926564
+    },
+    {
+      "C": 1.0,
+      "validation_accuracy": 0.26562926562926564
+    },
+    {
+      "C": 10.0,
+      "validation_accuracy": 0.26644826644826647
+    },
+    {
+      "C": 100.0,
+      "validation_accuracy": 0.26644826644826647
+    }
+  ],
+  "brightness": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.9910111432549911
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.9910111425587215
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.9910111355890854
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.991011065198815
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.9910102920826913
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.9909958127363001
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.9903148330339772
+    }
+  ],
+  "contrast": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.27369666104252466
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.27369665984122693
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.27369664781679304
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.2736965264271236
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.27369519841082823
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.27367090794296633
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.27263625373474454
+    }
+  ],
+  "red": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.9863255361531106
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.9863255363393671
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.9863255381955522
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.9863255561194574
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.9863256717087489
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.9863206043522473
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.985764154408056
+    }
+  ],
+  "green": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.9789170633263118
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.9789170624587233
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.9789170537763788
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.9789169663070392
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.9789160271842992
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.9789003492857917
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.9782407150711808
+    }
+  ],
+  "blue": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.9901156829407723
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.9901156818530342
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.9901156709676815
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.9901155613172745
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.9901143853704619
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.9900949196329156
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.9893127064800097
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "domain": "mnist",
+  "kind": "D1",
+  "seed": 2026,
+  "data": {
+    "encoder": "6f079af29d2747849826ea3b138e5cfa34494f082b9bd2d1bfba0ce5639ba543",
+    "indices": "cf3dae452666252de8adc2864ee58eaf8486debb8b13e70652a3dc667b5bbff4"
+  },
+  "lr": 0.001,
+  "batch": 128,
+  "kl_weight": 1.0,
+  "latent": 16,
+  "patience": 4,
+  "max_epochs": 30,
+  "precision": "float32",
+  "stop_metric": "val_reconstruction_posterior_mean",
+  "source_sha256": "251be1b2a483c8e9573ae9c529c6b0bc02ff79b5cfcbe43c6cadfbb36268e70f",
+  "trainable_parameters": 297569
+}
