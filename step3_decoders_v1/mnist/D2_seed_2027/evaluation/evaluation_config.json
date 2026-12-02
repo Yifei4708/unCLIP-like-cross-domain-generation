@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "ef6cc2f0f8ca1721cffad815ad53ef311d1dd93a3de634c5e9020800aa680946",
+  "embedding_sha256": "6f079af29d2747849826ea3b138e5cfa34494f082b9bd2d1bfba0ce5639ba543",
+  "evaluation_seed": 92026,
+  "examples": 1000,
+  "variations": 8,
+  "style_std": "population",
+  "style_scaling": "project training images only",
+  "reconstruction": "pixel sum; BCE MNIST, squared error SVHN",
+  "posterior_probes": "posterior means; train fit, validation selection, final full-test score",
+  "correlation": "signed Pearson r across fixed 100-cell swap grid",
+  "selected_epoch": 29,
+  "selected_validation_reconstruction": 84.70973860677083
+}

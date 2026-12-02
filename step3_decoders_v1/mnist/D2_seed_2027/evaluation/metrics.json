@@ -1,0 +1,247 @@
+[
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "reconstruction_posterior_mean_pixel_sum",
+    "value": 82.15098413085937
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "reconstruction_z_zero_pixel_sum",
+    "value": 255.8065771484375
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "prior_variation_reconstruction_pixel_sum",
+    "value": 351.1500693359375
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "digit_retention",
+    "value": 0.967875
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "z_change_mean_abs_vs_zero",
+    "value": 0.09639804887771607
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "variation_pixel_std",
+    "value": 0.10485259103775024
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "style_spread_ink",
+    "value": 0.7836394309997559
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "style_spread_slant",
+    "value": 0.7460529208183289
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "style_spread_width",
+    "value": 0.641850471496582
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_0",
+    "value": 1.6903361082077026
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_1",
+    "value": 1.521030306816101
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_2",
+    "value": 2.3189926147460938
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_3",
+    "value": 0.0011979612754657865
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_4",
+    "value": 0.0012938857544213533
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_5",
+    "value": 0.00111355388071388
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_6",
+    "value": 2.4558377265930176
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_7",
+    "value": 1.1987147331237793
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_8",
+    "value": 0.0016980840591713786
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_9",
+    "value": 0.0012558322632685304
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_10",
+    "value": 0.0009750886238180101
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_11",
+    "value": 0.0011939852265641093
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_12",
+    "value": 0.0013516165781766176
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_13",
+    "value": 0.001662913360632956
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_14",
+    "value": 1.596376895904541
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_dim_15",
+    "value": 1.6638555526733398
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "KL_total",
+    "value": 12.456886291503906
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "active_dimensions_KL_gt_0.01",
+    "value": 7.0
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "trainable_parameter_count",
+    "value": 884161.0
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "swap_source_correlation_ink",
+    "value": 0.3444829680240002
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "swap_source_correlation_slant",
+    "value": 0.800692420234311
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "swap_source_correlation_width",
+    "value": 0.28988581960565546
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "z_digit_accuracy",
+    "value": 0.7919
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "z_style_ink_R2",
+    "value": 0.7475264363388837
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "z_style_slant_R2",
+    "value": 0.8836254067699211
+  },
+  {
+    "domain": "mnist",
+    "kind": "D2",
+    "seed": 2027,
+    "metric": "z_style_width_R2",
+    "value": 0.6119288135915871
+  }
+]

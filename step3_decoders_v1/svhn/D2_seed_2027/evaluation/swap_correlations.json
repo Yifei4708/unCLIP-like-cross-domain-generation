@@ -1,0 +1,22 @@
+[
+  {
+    "statistic": "brightness",
+    "pearson_r": 0.9996719936164575
+  },
+  {
+    "statistic": "contrast",
+    "pearson_r": 0.5988835983401866
+  },
+  {
+    "statistic": "red",
+    "pearson_r": 0.9964378924554674
+  },
+  {
+    "statistic": "green",
+    "pearson_r": 0.9992457271485192
+  },
+  {
+    "statistic": "blue",
+    "pearson_r": 0.9978210568990787
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "metric": "z_digit_accuracy",
+    "value": 0.8126,
+    "selected_regularization": 1.0
+  },
+  {
+    "metric": "z_style_ink_R2",
+    "value": 0.8580930867569118,
+    "selected_regularization": 100.0
+  },
+  {
+    "metric": "z_style_slant_R2",
+    "value": 0.8405747941643329,
+    "selected_regularization": 0.001
+  },
+  {
+    "metric": "z_style_width_R2",
+    "value": 0.7080257277034538,
+    "selected_regularization": 1000.0
+  }
+]

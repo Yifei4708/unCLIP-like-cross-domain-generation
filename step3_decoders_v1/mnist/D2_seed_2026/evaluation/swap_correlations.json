@@ -1,0 +1,14 @@
+[
+  {
+    "statistic": "ink",
+    "pearson_r": 0.3769352176071157
+  },
+  {
+    "statistic": "slant",
+    "pearson_r": 0.7547916456351695
+  },
+  {
+    "statistic": "width",
+    "pearson_r": 0.2948707904027305
+  }
+]

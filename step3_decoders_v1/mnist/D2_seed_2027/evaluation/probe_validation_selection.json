@@ -1,0 +1,118 @@
+{
+  "digit": [
+    {
+      "C": 0.001,
+      "validation_accuracy": 0.7231666666666666
+    },
+    {
+      "C": 0.01,
+      "validation_accuracy": 0.7753333333333333
+    },
+    {
+      "C": 0.1,
+      "validation_accuracy": 0.787
+    },
+    {
+      "C": 1.0,
+      "validation_accuracy": 0.7881666666666667
+    },
+    {
+      "C": 10.0,
+      "validation_accuracy": 0.7885
+    },
+    {
+      "C": 100.0,
+      "validation_accuracy": 0.7885
+    }
+  ],
+  "ink": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.7343399055994806
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.734339912396424
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.7343399803604482
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.7343406594598199
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.7343473964288755
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.7344094252848584
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.7345505348119075
+    }
+  ],
+  "slant": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.8879936724503564
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.8879936672343285
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.8879936150681005
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.8879930928110767
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.887987810881138
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.8879291684179269
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.8868570172121217
+    }
+  ],
+  "width": [
+    {
+      "alpha": 0.001,
+      "validation_R2": 0.6148804354667969
+    },
+    {
+      "alpha": 0.01,
+      "validation_R2": 0.6148804354499944
+    },
+    {
+      "alpha": 0.1,
+      "validation_R2": 0.6148804352790632
+    },
+    {
+      "alpha": 1.0,
+      "validation_R2": 0.6148804332791913
+    },
+    {
+      "alpha": 10.0,
+      "validation_R2": 0.6148803842611954
+    },
+    {
+      "alpha": 100.0,
+      "validation_R2": 0.6148770284367778
+    },
+    {
+      "alpha": 1000.0,
+      "validation_R2": 0.6145889809099969
+    }
+  ]
+}

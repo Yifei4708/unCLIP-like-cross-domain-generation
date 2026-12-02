@@ -1,0 +1,86 @@
+[
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "reconstruction_posterior_mean_pixel_sum",
+    "value": 130.19545654296874
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "reconstruction_z_zero_pixel_sum",
+    "value": 130.19545654296874
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "prior_variation_reconstruction_pixel_sum",
+    "value": 130.1954599609375
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "digit_retention",
+    "value": 0.729
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "z_change_mean_abs_vs_zero",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "variation_pixel_std",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "style_spread_brightness",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "style_spread_contrast",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "style_spread_red",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "style_spread_green",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "style_spread_blue",
+    "value": 0.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D1",
+    "seed": 2026,
+    "metric": "trainable_parameter_count",
+    "value": 298595.0
+  }
+]

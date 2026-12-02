@@ -1,0 +1,163 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 51.00982545159887,
+    "train_reconstruction": 43.29783790391543,
+    "train_KL": 7.711987536256305,
+    "validation": 26.436524570557772
+  },
+  {
+    "epoch": 2,
+    "train_loss": 38.4598041190221,
+    "train_reconstruction": 29.029268244953823,
+    "train_KL": 9.43053580371182,
+    "validation": 22.98928498089265
+  },
+  {
+    "epoch": 3,
+    "train_loss": 37.17758236361578,
+    "train_reconstruction": 27.317450581047357,
+    "train_KL": 9.860131865885283,
+    "validation": 22.870401235086295
+  },
+  {
+    "epoch": 4,
+    "train_loss": 36.33415817866178,
+    "train_reconstruction": 26.34548614150634,
+    "train_KL": 9.98867196880958,
+    "validation": 24.59278428486192
+  },
+  {
+    "epoch": 5,
+    "train_loss": 36.16967242072638,
+    "train_reconstruction": 26.276177559535952,
+    "train_KL": 9.89349482802279,
+    "validation": 21.541343811851625
+  },
+  {
+    "epoch": 6,
+    "train_loss": 35.440725628793146,
+    "train_reconstruction": 25.586920553317533,
+    "train_KL": 9.8538050254855,
+    "validation": 22.72960398531077
+  },
+  {
+    "epoch": 7,
+    "train_loss": 35.12695821265164,
+    "train_reconstruction": 25.24864612169762,
+    "train_KL": 9.878312103914412,
+    "validation": 20.687420377697478
+  },
+  {
+    "epoch": 8,
+    "train_loss": 35.009653366694536,
+    "train_reconstruction": 25.094447068736606,
+    "train_KL": 9.915206301660898,
+    "validation": 21.150892086377926
+  },
+  {
+    "epoch": 9,
+    "train_loss": 34.66911920199551,
+    "train_reconstruction": 24.684486889408486,
+    "train_KL": 9.984632364428625,
+    "validation": 20.152634012741434
+  },
+  {
+    "epoch": 10,
+    "train_loss": 34.660239528964915,
+    "train_reconstruction": 24.672145822647714,
+    "train_KL": 9.988093693197687,
+    "validation": 19.88530302763701
+  },
+  {
+    "epoch": 11,
+    "train_loss": 34.615672730355904,
+    "train_reconstruction": 24.601178133971004,
+    "train_KL": 10.01449461489976,
+    "validation": 19.830943481212035
+  },
+  {
+    "epoch": 12,
+    "train_loss": 34.41686758707425,
+    "train_reconstruction": 24.409087726860154,
+    "train_KL": 10.007779904808869,
+    "validation": 20.64843310106982
+  },
+  {
+    "epoch": 13,
+    "train_loss": 34.262935019973604,
+    "train_reconstruction": 24.213391265004727,
+    "train_KL": 10.049543747244712,
+    "validation": 19.479674276549275
+  },
+  {
+    "epoch": 14,
+    "train_loss": 34.28515674637178,
+    "train_reconstruction": 24.249164823554178,
+    "train_KL": 10.035991878381942,
+    "validation": 19.777222037933708
+  },
+  {
+    "epoch": 15,
+    "train_loss": 34.05178640696293,
+    "train_reconstruction": 23.98438923164837,
+    "train_KL": 10.067397214036657,
+    "validation": 20.10204594909185
+  },
+  {
+    "epoch": 16,
+    "train_loss": 34.15841624970789,
+    "train_reconstruction": 24.100389214121506,
+    "train_KL": 10.05802700241875,
+    "validation": 19.688469447563687
+  },
+  {
+    "epoch": 17,
+    "train_loss": 33.947159110697896,
+    "train_reconstruction": 23.887065843912325,
+    "train_KL": 10.060093272180918,
+    "validation": 19.22422715129014
+  },
+  {
+    "epoch": 18,
+    "train_loss": 33.78658051276778,
+    "train_reconstruction": 23.716107090963334,
+    "train_KL": 10.070473375835524,
+    "validation": 19.783787882786907
+  },
+  {
+    "epoch": 19,
+    "train_loss": 33.751511497142886,
+    "train_reconstruction": 23.677237345566223,
+    "train_KL": 10.074274201885,
+    "validation": 19.069472304335587
+  },
+  {
+    "epoch": 20,
+    "train_loss": 33.80564994434193,
+    "train_reconstruction": 23.733399041026523,
+    "train_KL": 10.07225083126657,
+    "validation": 19.530149184385024
+  },
+  {
+    "epoch": 21,
+    "train_loss": 33.73804078087141,
+    "train_reconstruction": 23.66390800013203,
+    "train_KL": 10.074132706361723,
+    "validation": 19.17086452907986
+  },
+  {
+    "epoch": 22,
+    "train_loss": 33.5192377191389,
+    "train_reconstruction": 23.431726403181496,
+    "train_KL": 10.087511301145518,
+    "validation": 19.4234032616601
+  },
+  {
+    "epoch": 23,
+    "train_loss": 33.41081211565515,
+    "train_reconstruction": 23.325597636668686,
+    "train_KL": 10.085214441797632,
+    "validation": 20.319878697167514
+  }
+]

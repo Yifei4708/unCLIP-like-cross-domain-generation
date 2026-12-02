@@ -1,0 +1,289 @@
+[
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "reconstruction_posterior_mean_pixel_sum",
+    "value": 20.337227905273437
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "reconstruction_z_zero_pixel_sum",
+    "value": 154.516087890625
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "prior_variation_reconstruction_pixel_sum",
+    "value": 241.2815166015625
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "digit_retention",
+    "value": 0.8145
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_change_mean_abs_vs_zero",
+    "value": 0.1371957950592041
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "variation_pixel_std",
+    "value": 0.15343329334259034
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "style_spread_brightness",
+    "value": 0.8554785251617432
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "style_spread_contrast",
+    "value": 0.6789675951004028
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "style_spread_red",
+    "value": 0.8473840355873108
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "style_spread_green",
+    "value": 0.8481244444847107
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "style_spread_blue",
+    "value": 0.8482707738876343
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_0",
+    "value": 0.7921122312545776
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_1",
+    "value": 0.32787421345710754
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_2",
+    "value": 0.0015343490522354841
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_3",
+    "value": 1.3680857419967651
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_4",
+    "value": 0.45887291431427
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_5",
+    "value": 2.637653350830078
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_6",
+    "value": 0.591418981552124
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_7",
+    "value": 0.5308013558387756
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_8",
+    "value": 0.0014390742871910334
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_9",
+    "value": 0.001916951616294682
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_10",
+    "value": 1.0375715494155884
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_11",
+    "value": 1.385621190071106
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_12",
+    "value": 0.0011367411352694035
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_13",
+    "value": 0.001816391944885254
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_14",
+    "value": 0.71504807472229
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_dim_15",
+    "value": 1.0162829160690308
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "KL_total",
+    "value": 10.869186401367188
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "active_dimensions_KL_gt_0.01",
+    "value": 11.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "trainable_parameter_count",
+    "value": 1092195.0
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "swap_source_correlation_brightness",
+    "value": 0.9993684162990326
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "swap_source_correlation_contrast",
+    "value": 0.6043299401037566
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "swap_source_correlation_red",
+    "value": 0.9966110089339885
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "swap_source_correlation_green",
+    "value": 0.9992695187381794
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "swap_source_correlation_blue",
+    "value": 0.9975739816093956
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_digit_accuracy",
+    "value": 0.39777965580823604
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_style_brightness_R2",
+    "value": 0.9841321555167145
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_style_contrast_R2",
+    "value": 0.5026650806973701
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_style_red_R2",
+    "value": 0.9778772872984843
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_style_green_R2",
+    "value": 0.9715448756987654
+  },
+  {
+    "domain": "svhn",
+    "kind": "D2",
+    "seed": 2026,
+    "metric": "z_style_blue_R2",
+    "value": 0.9844612366369144
+  }
+]
