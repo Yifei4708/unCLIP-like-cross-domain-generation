@@ -4,15 +4,15 @@ ECE 685D final project: learn a shared representation of handwritten digits
 (MNIST) and photographed house numbers (SVHN), then generate images across domains
 while preserving digit identity.
 
-## Current Progress
+## Project Status
 
-- Completed reproducible data preparation using seed **2026**.
-- Saved training, validation, and test splits, same-digit pairs, prompts,
-  evaluation indices, figure indices, and checksums.
-- Configured Google Colab GPU training with checkpoint and resume support.
-- The saved training notebook reports **30,000 completed optimizer updates**
-  and confirms that `frozen_encoders.pt` exists.
-- Next: evaluate the embeddings, then train decoders and cross-domain priors.
+| Stage | Status | Work completed or remaining |
+| --- | --- | --- |
+| 1. Data preparation | Complete | Fixed seed 2026, saved train/validation/test splits and same-digit pairs, and verified checksums for the saved artifacts. |
+| 2. Contrastive encoders | Training complete | Trained the 64-dimensional MNIST and SVHN encoders for 30,000 optimizer updates and exported frozen weights. Standalone embedding evaluation remains. |
+| 3. Domain decoders | Complete | Trained D1 and D2 for both domains, evaluated them with fixed test images, and reviewed the reconstruction, variation, swap, training-curve, and KL figures. |
+| 4. Cross-domain priors and evaluation | Pending | Generate in both directions and compare direct embeddings, learned priors, and the target-embedding oracle. |
+| 5. Final report | Pending | Integrate the encoder, decoder, and cross-domain results, including fixed examples and failure cases. |
 
 ## 1. Data Preparation
 
@@ -286,7 +286,7 @@ Only training pairs are used for encoder optimization.
 
 ### Colab Workflow
 
-1. Open `unclip_colab_training.ipynb`.
+1. Open [the Step 2 Colab notebook](unclip_colab_training_step2_encoder.ipynb).
 2. Select a GPU runtime and confirm CUDA availability.
 3. Mount Google Drive.
 4. Upload and extract `unclip-colab-code.zip`.
@@ -378,30 +378,69 @@ Final encoder artifact: True
 This confirms completion reported by the notebook. Embedding quality still
 needs to be measured using the required evaluation metrics.
 
-## 3. Next Steps
+## 3. Decoder Training and Evaluation
 
-### Embedding Evaluation
+Both domain decoders use the frozen Step 2 encoders. D1 is deterministic and
+was trained once per domain (seed 2026). D2 is a conditional VAE with a
+16-dimensional latent and was trained twice per domain (seeds 2026 and 2027).
+Decoder evaluation used 1,000 fixed test images per domain and eight
+standard-normal samples per image for the diversity and digit-retention tests.
 
-- Full-test cross-domain precision@10 in both directions.
-- Prompt-based digit classification accuracy.
-- Digit logistic-regression probes.
-- Style ridge-regression probes.
+| Metric | MNIST D1 | MNIST D2 | SVHN D1 | SVHN D2 |
+| --- | ---: | ---: | ---: | ---: |
+| Reconstruction loss (D2 uses the posterior mean) | 142.30 | 80.27 ± 2.66 | 130.20 | 21.29 ± 1.34 |
+| Judge-measured digit retention | 95.50% | 96.92% ± 0.19 pp | 72.90% | 81.33% ± 0.17 pp |
+| Pixel standard deviation across prior samples | 0 | 0.1055 ± 0.0008 | 0 | 0.1486 ± 0.0068 |
 
-### Decoder and Generation Stages
+D2 values are means ± sample standard deviations across two training seeds.
+Reconstruction loss uses pixel-summed binary cross-entropy for MNIST and
+pixel-summed squared error for SVHN, so compare losses within each domain.
+D2 posterior reconstructions use a latent inferred from the target image, and
+D2 has more trainable parameters than D1.
 
-- Train deterministic decoders, D1, for both domains.
-- Train conditional VAEs, D2, for both domains.
-- Train deterministic and stochastic priors, P1 and P2, in both directions.
-- Compare against direct embeddings, P0, and the oracle.
-- Produce reconstruction, variation, swap, generation, interpolation,
-  style-transfer, and ablation results.
+The judges reached **99.32%** on real MNIST test images and **89.70%** on real
+SVHN test images. Their accuracy provides context for the retention scores,
+which were measured in **same-domain** generation. Fixed grids show sharper
+MNIST strokes and changes in SVHN brightness and color, alongside SVHN blur
+and occasional digit errors. The latent carries some digit information as well
+as appearance, especially on MNIST.
 
-The manifest reserves seeds **2026 and 2027** for repeated later-stage runs.
+- [Decoder training and evaluation script](step3.py)
+- [Evaluation notebook with figures, tables, and limitations](unclip_step3_decoders_evaluation.ipynb)
+- [Saved decoder outputs](step3_decoders_v1) and [results archive](step3_results.tar.gz)
 
-The course requires at least two seeds for D2 in each domain and priors in each
-direction. The baseline contrastive embedding is trained once.
+## 4. Remaining Work
 
-## 4. GitHub Storage
+### Evaluate the frozen embeddings
+
+- [ ] Measure full-test cross-domain precision@10 in both directions.
+- [ ] Report prompt-based digit classification accuracy.
+- [ ] Fit digit logistic-regression probes and style ridge-regression probes
+  on frozen embeddings, select settings on validation data, and report
+  held-out test scores.
+
+### Train and evaluate cross-domain priors
+
+- [ ] Run the P0 baseline by feeding source embeddings directly to target
+  decoders. Use paired target embeddings for the oracle comparison.
+- [ ] Train P1 (deterministic) and P2 (stochastic) in both directions,
+  MNIST → SVHN and SVHN → MNIST, using seeds 2026 and 2027.
+- [ ] Compare P0, P1, P2, and the oracle on the fixed test examples. Report
+  judge-measured digit retention and sample diversity by direction, with
+  per-seed scores and summaries for repeated runs.
+- [ ] Produce bidirectional generation, interpolation, and style-transfer
+  grids. Run the same-digit multi-positive encoder ablation against the
+  diagonal-positive baseline and report the comparison separately.
+
+### Finish the report
+
+- [ ] Combine the embedding, decoder, and prior results. Include the
+  real-test judge accuracies, fixed figures, representative failures,
+  and the limitations of the comparisons.
+- [ ] Record the configurations, seeds, and commands needed to reproduce the
+  new results.
+
+## 5. GitHub Storage
 
 Commit:
 
