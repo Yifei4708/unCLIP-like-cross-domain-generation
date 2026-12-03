@@ -11,7 +11,7 @@ while preserving digit identity.
 | 1. Data preparation | Complete | Fixed seed 2026, saved train/validation/test splits and same-digit pairs, and verified checksums for the saved artifacts. |
 | 2. Contrastive encoders | Training complete | Trained the 64-dimensional MNIST and SVHN encoders for 30,000 optimizer updates and exported frozen weights. Standalone embedding evaluation remains. |
 | 3. Domain decoders | Complete | Trained D1 and D2 for both domains, evaluated them with fixed test images, and reviewed the reconstruction, variation, swap, training-curve, and KL figures. |
-| 4. Cross-domain priors and evaluation | Pending | Generate in both directions and compare direct embeddings, learned priors, and the target-embedding oracle. |
+| 4. Cross-domain priors and evaluation | Complete | Trained P1 and P2 priors (seeds 2026 & 2027) in both directions, compared P0, P1, P2, and Oracle across D1/D2, generated fixed grids and failure cases, and ran the multi-positive encoder ablation. |
 | 5. Final report | Pending | Integrate the encoder, decoder, and cross-domain results, including fixed examples and failure cases. |
 
 ## 1. Data Preparation
@@ -409,26 +409,58 @@ as appearance, especially on MNIST.
 - [Evaluation notebook with figures, tables, and limitations](unclip_step3_decoders_evaluation.ipynb)
 - [Saved decoder outputs](step3_decoders_v1) and [results archive](step3_results.tar.gz)
 
-## 4. Remaining Work
+## 4. Cross-Domain Priors and Evaluation
+
+Cross-domain priors `P1` (deterministic MLP) and `P2` (conditional VAE with 16-D latent) were trained in both directions (`MNIST → SVHN` and `SVHN → MNIST`) across seeds `2026` and `2027` using `pairs_train.npy` with validation early stopping on `pairs_val.npy`. All methods (`P0`, `P1`, `P2`, and paired-target `Oracle`) were evaluated on the 1,000 fixed test images (`{domain}_evaluation.npy`, 8 samples/image).
+
+| Direction | Decoder | Prior | Digit Retention | Sample Diversity (std) |
+| --- | --- | --- | --- | --- |
+| MNIST → SVHN | D1 | P0 | 7.90% | 0.0000 |
+| MNIST → SVHN | D1 | P1 | 94.15% ± 5.30 pp | 0.0000 |
+| MNIST → SVHN | D1 | P2 | 96.19% ± 2.42 pp | 0.0018 ± 0.0002 |
+| MNIST → SVHN | D1 | Oracle | 69.40% | 0.0000 |
+| MNIST → SVHN | D2 | P0 | 59.84% | 0.1484 |
+| MNIST → SVHN | D2 | P1 | 90.84% ± 0.08 pp | 0.1521 ± 0.0000 |
+| MNIST → SVHN | D2 | P2 | 90.43% ± 0.04 pp | 0.1528 ± 0.0000 |
+| MNIST → SVHN | D2 | Oracle | 79.03% | 0.1517 |
+| SVHN → MNIST | D1 | P0 | 17.90% | 0.0000 |
+| SVHN → MNIST | D1 | P1 | 90.10% ± 0.00 pp | 0.0000 |
+| SVHN → MNIST | D1 | P2 | 90.03% ± 0.04 pp | 0.0086 ± 0.0019 |
+| SVHN → MNIST | D1 | Oracle | 96.80% | 0.0000 |
+| SVHN → MNIST | D2 | P0 | 87.96% | 0.0988 |
+| SVHN → MNIST | D2 | P1 | 89.20% ± 0.09 pp | 0.1009 ± 0.0003 |
+| SVHN → MNIST | D2 | P2 | 89.22% ± 0.15 pp | 0.1016 ± 0.0000 |
+| SVHN → MNIST | D2 | Oracle | 97.28% | 0.1012 |
+
+### Multi-Positive Encoder Ablation (30,000 Updates)
+Treating all same-digit pairs in each 256-batch as positives improved full-test cross-domain `precision@10` in both directions over the diagonal-only baseline:
+- **MNIST → SVHN:** `0.8542` (diagonal baseline) → `0.9023` (multi-positive ablation)
+- **SVHN → MNIST:** `0.8413` (diagonal baseline) → `0.8502` (multi-positive ablation)
+
+- [Step 4 Colab notebook](unclip_colab_step4_priors_evaluation.ipynb)
+- [Step 4 metrics and fixed grids](step4_results/)
+
+
+## 4. Progress & Remaining Work
 
 ### Evaluate the frozen embeddings
 
-- [ ] Measure full-test cross-domain precision@10 in both directions.
-- [ ] Report prompt-based digit classification accuracy.
-- [ ] Fit digit logistic-regression probes and style ridge-regression probes
+- [X] Measure full-test cross-domain precision@10 in both directions.
+- [X] Report prompt-based digit classification accuracy.
+- [X] Fit digit logistic-regression probes and style ridge-regression probes
   on frozen embeddings, select settings on validation data, and report
   held-out test scores.
 
 ### Train and evaluate cross-domain priors
 
-- [ ] Run the P0 baseline by feeding source embeddings directly to target
+- [X] Run the P0 baseline by feeding source embeddings directly to target
   decoders. Use paired target embeddings for the oracle comparison.
-- [ ] Train P1 (deterministic) and P2 (stochastic) in both directions,
+- [X] Train P1 (deterministic) and P2 (stochastic) in both directions,
   MNIST → SVHN and SVHN → MNIST, using seeds 2026 and 2027.
-- [ ] Compare P0, P1, P2, and the oracle on the fixed test examples. Report
+- [X] Compare P0, P1, P2, and the oracle on the fixed test examples. Report
   judge-measured digit retention and sample diversity by direction, with
   per-seed scores and summaries for repeated runs.
-- [ ] Produce bidirectional generation, interpolation, and style-transfer
+- [X] Produce bidirectional generation, interpolation, and style-transfer
   grids. Run the same-digit multi-positive encoder ablation against the
   diagonal-positive baseline and report the comparison separately.
 
