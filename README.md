@@ -452,6 +452,47 @@ In the required baseline, only the matching pair on the batch diagonal is treate
 - **Effect on alignment & digit probes:** Removing within-batch same-digit false negatives increases `precision@10` by **+4.81 pp** on `MNIST → SVHN` (`0.8542 → 0.9023`) and **+0.89 pp** on `SVHN → MNIST` (`0.8413 → 0.8502`), while boosting test digit linear probe accuracy on SVHN by **+1.41 pp** (`89.77% → 91.18%`) and on MNIST (`98.14% → 98.24%`).
 - **Effect on style leakage:** On SVHN, pulling diverse house-number crops of the same digit together cuts style leakage mean $R^2$ in half (`0.0968 → 0.0485`, driven by drops in brightness and RGB channel $R^2$), whereas MNIST style leakage stays roughly unchanged (`0.3265 → 0.3358`, with lower slant $R^2$ `0.1896 → 0.0975` offset by higher stroke width $R^2$ `0.4840 → 0.5415` due to digit-shape correlations with width).
 
+### Exact Section 5.5 Cross-Domain Generation Metrics (4 Samples / Image, 1,000 Fixed Test Images)
+
+Using the exact Section 5.3 priors (`P1`: deterministic 2×256 MLP, **98,880** trainable params; `P2`: stochastic 2×256 Gaussian-NLL MLP, **115,328** trainable params; trained for up to 5,000 steps, batch 256, seeds `2026` & `2027`) with `D2` (`seed 2026`):
+
+- **Embedding Geometry (Test Set):** Mean $\cos(e_M, e_S)$ on test pairs = **0.7575**; random pairs = **0.1357**; $\|\bar{e}_M - \bar{e}_S\|_2$ = **0.1701**.
+- **Real Target Style Spread Baseline (4 random same-digit test images):** MNIST = **0.6499**; SVHN = **0.9242**.
+
+| Direction | Decoder | Prior | Coherence | Style Spread | Real Target Spread | Style Leak (Raw) | Style Leak (Within-Digit) | Mean $\cos(\hat{e}, e_{\text{tgt}})$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MNIST → SVHN | D2 (z~N) | P0 | 59.78% | 0.6978 | 0.9242 | 0.0143 | 0.0221 | 0.7556 |
+| MNIST → SVHN | D2 (z~N) | P1 | 90.41% | 0.7091 | 0.9242 | 0.0087 | 0.0196 | 0.8772 |
+| MNIST → SVHN | D2 (z~N) | P2 | 88.75% | 0.7165 | 0.9242 | 0.0210 | 0.0199 | 0.8542 |
+| MNIST → SVHN | D2 (z~N) | Oracle | 78.95% | 0.7078 | 0.9242 | 0.0111 | 0.0215 | 1.0000 |
+| MNIST → SVHN | D2 (z=0) | P1 | 87.40% | 0.0000 | 0.9242 | 0.2553 | 0.0246 | 0.8772 |
+| MNIST → SVHN | D2 (z=0) | P2 | 69.78% | 0.0131 | 0.9242 | 0.2476 | 0.0172 | 0.8544 |
+| SVHN → MNIST | D2 (z~N) | P0 | 87.90% | 0.6352 | 0.6499 | 0.0135 | 0.0229 | 0.7603 |
+| SVHN → MNIST | D2 (z~N) | P1 | 89.25% | 0.6148 | 0.6499 | 0.0103 | 0.0165 | 0.9083 |
+| SVHN → MNIST | D2 (z~N) | P2 | 88.79% | 0.6325 | 0.6499 | 0.0167 | 0.0292 | 0.8796 |
+| SVHN → MNIST | D2 (z~N) | Oracle | 97.20% | 0.6150 | 0.6499 | 0.0101 | 0.0188 | 1.0000 |
+| SVHN → MNIST | D2 (z=0) | P1 | 90.55% | 0.0000 | 0.6499 | 0.0090 | 0.0185 | 0.9083 |
+| SVHN → MNIST | D2 (z=0) | P2 | 90.34% | 0.0433 | 0.6499 | 0.0103 | 0.0228 | 0.8800 |
+
+## Reproducing Every Table and Figure
+
+### Fixed Seeds & Saved Index Files
+- **Master data seed:** `2026` — all splits, pairs, prompts, 1,000-image evaluation sets, and fixed figure indices are saved and SHA-256 verified in [`data/indices/seed_2026/`](data/indices/seed_2026/) (`manifest.json`). Do not regenerate splits.
+- **Model training seeds:**
+  - Contrastive encoders (`train_embedding.py`) & Multi-positive ablation: seed `2026` (30,000 updates, 1,306,401 params).
+  - Judges (`judge_seed_2026`) & Deterministic decoders (`D1_seed_2026`): seed `2026` (D1 params: 297,569 MNIST / 298,595 SVHN).
+  - Conditional VAE decoders (`D2`): seeds `2026` and `2027` (D2 params: 884,161 MNIST / 1,092,195 SVHN).
+  - Cross-domain priors (`P1`, `P2`): seeds `2026` and `2027` (P1: 98,880 params; P2 Gaussian-NLL: 115,328 params).
+
+### Step-by-Step Reproduction Map
+| Stage / Deliverable | Command / Notebook Cell | Saved Output Artifacts |
+| --- | --- | --- |
+| **Step 1:** Data splits, pairs, prompts, fixed figure indices | Pre-generated via `python prepare_data.py --seed 2026` (verified via `manifest.json`) | `data/indices/seed_2026/*` |
+| **Step 2:** Contrastive encoders & standalone embedding evaluation | `python train_embedding.py --data-root data --data-seed 2026 --seed 2026 --steps 30000 --output <dir>` + `unclip_colab_training_step2_encoder.ipynb` | `training_loss.png`, `embedding_metrics.csv` |
+| **Step 3:** Decoders (`D1`, `D2`), Judges, reconstructions, variations, 10×10 swap grids, KL & `z`-probes | `python step3.py --indices data/indices/seed_2026 --raw data/raw --encoder-run <dir> --cache /content/step3_cache --output step3_decoders_v1 all` | `step3_decoders_v1/*` |
+| **Step 4:** Cross-domain priors (`P0`, `P1`, `P2`, `Oracle`), `D2 (z=0)`, embedding geometry, style leakage | `unclip_colab_step4_priors_evaluation.ipynb` (Cells 5–7 & Cell `[7]`) | `step4_results/exact_section55_generation_metrics.csv`, `cross_domain_metrics.csv`, `d2_z0_metrics.csv`, `grid_gen_*.png`, `failures_*.png` |
+| **Step 5:** 11-point SLERP + judge probability curves (5 fixed pairs), 5×5 style transfer, multi-positive ablation probes | `unclip_colab_step4_priors_evaluation.ipynb` (Cells 8 & `[2]`) | `step4_results/slerp_11pt_probs_*.png`, `style_transfer_5x5_*.png`, `ablation_probe_comparison.csv` |
+
 - [Step 4 Colab notebook](unclip_colab_step4_priors_evaluation.ipynb)
   
 ## 5. Progress & Remaining Work
