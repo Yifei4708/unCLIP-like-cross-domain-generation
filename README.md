@@ -411,7 +411,7 @@ as appearance, especially on MNIST.
 
 ## 4. Cross-Domain Priors and Evaluation
 
-Cross-domain priors `P1` (deterministic MLP) and `P2` (conditional VAE with 16-D latent) were trained in both directions (`MNIST → SVHN` and `SVHN → MNIST`) across seeds `2026` and `2027` using `pairs_train.npy` with validation early stopping on `pairs_val.npy`. All methods (`P0`, `P1`, `P2`, and paired-target `Oracle`) were evaluated on the 1,000 fixed test images (`{domain}_evaluation.npy`, 8 samples/image).
+Cross-domain priors `P1` (deterministic MLP) and `P2` (conditional VAE with 16-D latent) were trained in both directions (`MNIST → SVHN` and `SVHN → MNIST`) across seeds `2026` and `2027` using `pairs_train.npy` with validation early stopping on `pairs_val.npy`. All methods (`P0`, `P1`, `P2`, and paired-target `Oracle`) were evaluated on the 1,000 fixed test images (`{domain}_evaluation.npy`, 8 samples/image), including `D2 (z=0)` runs to separate variation from the prior from variation from the decoder latent `z`.
 
 | Direction | Decoder | Prior | Digit Retention | Sample Diversity (std) |
 | --- | --- | --- | --- | --- |
@@ -423,6 +423,8 @@ Cross-domain priors `P1` (deterministic MLP) and `P2` (conditional VAE with 16-D
 | MNIST → SVHN | D2 | P1 | 90.84% ± 0.08 pp | 0.1521 ± 0.0000 |
 | MNIST → SVHN | D2 | P2 | 90.43% ± 0.04 pp | 0.1528 ± 0.0000 |
 | MNIST → SVHN | D2 | Oracle | 79.03% | 0.1517 |
+| MNIST → SVHN | D2 (z=0) | P1 | 87.70% ± 0.14 pp | 0.0000 ± 0.0000 |
+| MNIST → SVHN | D2 (z=0) | P2 | 87.48% ± 0.12 pp | 0.0001 ± 0.0000 |
 | SVHN → MNIST | D1 | P0 | 17.90% | 0.0000 |
 | SVHN → MNIST | D1 | P1 | 90.10% ± 0.00 pp | 0.0000 |
 | SVHN → MNIST | D1 | P2 | 90.03% ± 0.04 pp | 0.0086 ± 0.0019 |
@@ -431,17 +433,28 @@ Cross-domain priors `P1` (deterministic MLP) and `P2` (conditional VAE with 16-D
 | SVHN → MNIST | D2 | P1 | 89.20% ± 0.09 pp | 0.1009 ± 0.0003 |
 | SVHN → MNIST | D2 | P2 | 89.22% ± 0.15 pp | 0.1016 ± 0.0000 |
 | SVHN → MNIST | D2 | Oracle | 97.28% | 0.1012 |
+| SVHN → MNIST | D2 (z=0) | P1 | 90.25% ± 0.35 pp | 0.0000 ± 0.0000 |
+| SVHN → MNIST | D2 (z=0) | P2 | 90.26% ± 0.04 pp | 0.0041 ± 0.0000 |
 
 ### Multi-Positive Encoder Ablation (30,000 Updates)
-Treating all same-digit pairs in each 256-batch as positives improved full-test cross-domain `precision@10` in both directions over the diagonal-only baseline:
-- **MNIST → SVHN:** `0.8542` (diagonal baseline) → `0.9023` (multi-positive ablation)
-- **SVHN → MNIST:** `0.8413` (diagonal baseline) → `0.8502` (multi-positive ablation)
+
+In the required baseline, only the matching pair on the batch diagonal is treated as positive, while other pairs in the 256-example batch that share the same digit label act as false negatives. Retraining the 64-dimensional encoders for 30,000 updates with a symmetric multi-positive InfoNCE objective—treating all same-digit pairs within each batch as positives—improves cross-domain retrieval `precision@10` and linear digit probe accuracy across both domains:
+
+| Metric | Diagonal Baseline | Multi-Positive Ablation |
+| --- | --- | --- |
+| Cross-domain `precision@10` (MNIST → SVHN) | 0.8542 | 0.9023 |
+| Cross-domain `precision@10` (SVHN → MNIST) | 0.8413 | 0.8502 |
+| MNIST digit linear probe accuracy (test) | 98.14% (C=0.01) | 98.24% (C=1.0) |
+| SVHN digit linear probe accuracy (test) | 89.77% (C=0.1) | 91.18% (C=10.0) |
+| MNIST style leakage mean $R^2$ (ink, slant, width) | 0.3265 (α=1.0) | 0.3358 (α=0.1) |
+| SVHN style leakage mean $R^2$ (brightness, contrast, R, G, B) | 0.0968 (α=0.1) | 0.0485 (α=1.0) |
+
+- **Effect on alignment & digit probes:** Removing within-batch same-digit false negatives increases `precision@10` by **+4.81 pp** on `MNIST → SVHN` (`0.8542 → 0.9023`) and **+0.89 pp** on `SVHN → MNIST` (`0.8413 → 0.8502`), while boosting test digit linear probe accuracy on SVHN by **+1.41 pp** (`89.77% → 91.18%`) and on MNIST (`98.14% → 98.24%`).
+- **Effect on style leakage:** On SVHN, pulling diverse house-number crops of the same digit together cuts style leakage mean $R^2$ in half (`0.0968 → 0.0485`, driven by drops in brightness and RGB channel $R^2$), whereas MNIST style leakage stays roughly unchanged (`0.3265 → 0.3358`, with lower slant $R^2$ `0.1896 → 0.0975` offset by higher stroke width $R^2$ `0.4840 → 0.5415` due to digit-shape correlations with width).
 
 - [Step 4 Colab notebook](unclip_colab_step4_priors_evaluation.ipynb)
-- [Step 4 metrics and fixed grids](step4_results/)
-
-
-## 4. Progress & Remaining Work
+  
+## 5. Progress & Remaining Work
 
 ### Evaluate the frozen embeddings
 
@@ -471,8 +484,9 @@ Treating all same-digit pairs in each 256-batch as positives improved full-test 
   and the limitations of the comparisons.
 - [ ] Record the configurations, seeds, and commands needed to reproduce the
   new results.
+- [] Add the D2 (z = 0) rows for P1 and P2 to the table in Section 4 of README.md so all generation metrics are documented.
 
-## 5. GitHub Storage
+## 6. GitHub Storage
 
 Commit:
 
