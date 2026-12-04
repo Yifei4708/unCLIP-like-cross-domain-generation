@@ -1,5 +1,0 @@
-model,domain,digit_probe_acc,best_C,style_mean_R2,best_alpha,style_per_attr_R2
-Diagonal Baseline,mnist,0.9814,0.01,0.32646170258522034,1.0,"ink=0.3058, slant=0.1896, width=0.4840"
-Diagonal Baseline,svhn,0.8976644130301168,0.1,0.09679266065359116,0.1,"brightness=0.0932, contrast=0.1297, red=0.0848, green=0.0934, blue=0.0829"
-Multi-Positive Ablation,mnist,0.9824,1.0,0.3357677459716797,0.1,"ink=0.3683, slant=0.0975, width=0.5415"
-Multi-Positive Ablation,svhn,0.9117624462200369,10.0,0.048507846891880035,1.0,"brightness=0.0250, contrast=0.1494, red=0.0234, green=0.0255, blue=0.0193"
