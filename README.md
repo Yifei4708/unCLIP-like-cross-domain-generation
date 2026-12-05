@@ -518,15 +518,6 @@ Using the exact Section 5.3 priors (`P1`: deterministic 2×256 MLP, **98,880** t
   grids. Run the same-digit multi-positive encoder ablation against the
   diagonal-positive baseline and report the comparison separately.
 
-### Finish the report
-
-- [ ] Combine the embedding, decoder, and prior results. Include the
-  real-test judge accuracies, fixed figures, representative failures,
-  and the limitations of the comparisons.
-- [ ] Record the configurations, seeds, and commands needed to reproduce the
-  new results.
-- [] Add the D2 (z = 0) rows for P1 and P2 to the table in Section 4 of README.md so all generation metrics are documented.
-
 ## 6. GitHub Storage
 
 Commit:
